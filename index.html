@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaçamazsın</title>
+
+<style>
+  body {
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #f5f5f5;
+    text-align: center;
+  }
+
+  h2 {
+    margin-bottom: 25px;
+  }
+
+  .container {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    height: 220px;
+  }
+
+  button {
+    padding: 15px 25px;
+    font-size: 18px;
+    margin: 10px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  #hayir {
+    position: absolute;
+  }
+
+  #mesaj {
+    margin-top: 20px;
+    font-size: 16px;
+    color: #333;
+    min-height: 24px;
+  }
+</style>
+</head>
+
+<body>
+
+<h2>Bana bir daha abi demeyeceksin!</h2>
+
+<div class="container">
+  <button id="evet">Emredersin</button>
+  <button id="hayir">Hayır</button>
+</div>
+
+<div id="mesaj"></div>
+
+<script>
+  const hayir = document.getElementById("hayir");
+  const evet = document.getElementById("evet");
+  const mesaj = document.getElementById("mesaj");
+
+  let sayac = 0;
+
+  const mesajlar = [
+    "Güneşe ateş eden adanalı direnme artık.",
+    "Zaten güldür güldür'deki çocuğa benziyorsun!",
+    "Red talebin kaldırıldı demokrasi öldü!"
+  ];
+
+  function kac() {
+    const x = Math.random() * 240;
+    const y = Math.random() * 140;
+    hayir.style.left = x + "px";
+    hayir.style.top = y + "px";
+
+    if (sayac < mesajlar.length) {
+      mesaj.innerText = mesajlar[sayac];
+    }
+
+    sayac++;
+
+    // Evet baskısı artıyor
+    evet.style.fontSize = (18 + sayac * 2) + "px";
+    evet.style.padding = (15 + sayac * 2) + "px";
+
+    // SON AŞAMA
+    if (sayac >= mesajlar.length) {
+      hayir.style.display = "none";
+      mesaj.innerText = "Hayır butonu sistemden kaldırıldı ☠️";
+    }
+  }
+
+  hayir.addEventListener("mouseover", kac);   // PC
+  hayir.addEventListener("touchstart", kac);  // Mobil
+
+  evet.addEventListener("click", () => {
+    document.body.innerHTML = `
+      <h1>Doğru cevap 😌</h1>
+      <p>Abi kelimesi kalıcı olarak yasaklandı.</p>
+      <p><strong>Sisteme itaat edildi.</strong></p>
+    `;
+  });
+</script>
+
+</body>
+</html>
